@@ -126,3 +126,11 @@ main.bands{display:block;padding:0}
 .toc{align-self:start} .toc ul{margin:8px 0 0;padding-left:18px}
 @media (min-width:700px){.toc{position:sticky;top:16px}}
 .bar{height:10px;min-width:90px;background:var(--line);border-radius:5px;overflow:hidden} .bar span{display:block;height:100%;background:var(--accent)}
+
+/* the Buyers page (buyers_site.py) */
+table.guide{width:100%;border-collapse:collapse;margin:12px 0}
+table.guide th,table.guide td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+table.guide thead th{background:var(--card)}
+ol.clauses{padding-left:1.4em}ol.clauses li{margin:0 0 16px}ol.clauses h4{margin:0 0 4px}
+.clause{margin:0 0 4px;border-left:3px solid var(--accent);padding-left:12px}
+@media print{.hdr,.ftr,.skip,#tip{display:none}table.guide{font-size:11px}table.guide tr{break-inside:avoid}}

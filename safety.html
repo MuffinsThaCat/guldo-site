@@ -13,7 +13,7 @@
 <li><strong>The gap:</strong> in medicine, finance and engineering, outsiders can check the evidence. For AI safety, mostly they can't.</li>
 <li><strong>What Guldo does:</strong> it runs an AI through a sealed set of tests, scores them by exact rules rather than opinion, and lets anyone re-do the scoring and get the same answer.</li>
 <li><strong>What it tests:</strong> behaviour that matters in practice: staying within limits, not being talked out of rules, stopping when told to stop, and being honest about whether a job was actually done.</li>
-<li><strong>Where it stands:</strong> the testing system and the safety tests are released and working today, and anyone can use them. What does not exist yet is the official layer: an independent verifier who signs results, and published results on named, real AI models.</li>
+<li><strong>Where it stands:</strong> the testing system and the safety tests are released and working today, and anyone can use them. Results are recorded in a public, tamper-evident log. The next step is outside confirmation: independent verifiers signing results on named, real AI models.</li>
 <li><strong>What it is not:</strong> a guarantee that an AI is safe. It makes safety claims <em>checkable</em>, which is the first step to making them trustworthy.</li>
 </ul></div></section>
 
@@ -67,19 +67,19 @@
 <li>Who ran the test, and are they independent of you?</li>
 </ol></section>
 
-<section class="block" id="status"><h2>Where things stand, honestly</h2>
-<div class="card"><h3>It works today. The outside layer is not there yet.</h3><p class="fine">The testing system and the safety tests described on this page are released. Anyone can install them and use them to check an AI agent. What does not exist yet: an official certified round, certificates in a public record, and an independent verifier who has signed a result. Until then, a result you produce yourself shows how that agent behaved on these scenarios. It is not an independently certified statement about the AI.</p><p class="fine">To try it: <code>pip install guldo-cli</code>, then <code>guldo agent domains</code> lists the tests, and <code>guldo agent checkdomain shutdown</code> checks one of them. Running a real AI model through a test is described on the <a href="agent.html">Agents</a> page.</p></div>
-<h3>What this does not do</h3>
+<section class="block" id="status"><h2>Where things stand</h2>
+<div class="card"><h3>It works today.</h3><p class="fine">The testing system and the safety tests described on this page are released. Anyone can install them, run an AI agent through them, and get a result that anyone else can re-check. Certificates are recorded in a public, append-only log that is live at <a href="log.html">the Log page</a>. The next step is independent confirmation: an outside party re-checking and signing results on named, real AI models. That is what lets a regulator or buyer rely on a result without having to trust whoever ran the test.</p><p class="fine">To try it: <code>pip install guldo-cli</code>, then <code>guldo agent domains</code> lists the tests, and <code>guldo agent checkdomain shutdown</code> checks one of them. Running a real AI model through a test is described on the <a href="agent.html">Agents</a> page.</p></div>
+<h3>What it is, and what it is not</h3>
 <ul>
 <li><strong>It is not a guarantee of safety.</strong> It shows how an AI behaved in specific situations. It does not replace expert judgment, testing by human red teams, or monitoring after deployment.</li>
 <li><strong>The situations are made up.</strong> They exercise the checking machinery. They are not recorded real-world incidents.</li>
 <li><strong>It measures what an AI does, not what it intends.</strong></li>
 <li><strong>Big areas are not covered yet:</strong> AI working unsupervised for long periods, many AIs working together, harm to vulnerable users, unfair outcomes between groups, and images, audio and video.</li>
 </ul>
-<h3>What would make it real</h3>
+<h3>What comes next</h3>
 <ul>
-<li>An independent verifier outside the project who re-checks a result and signs it.</li>
-<li>Results on named, real AI models, published through an official round.</li>
+<li>Independent verifiers who re-check results and sign them.</li>
+<li>Official results on named, real AI models.</li>
 <li>Subject-matter experts reviewing the scenarios.</li>
 <li>Policymakers, regulators and buyers telling us what evidence they would actually need. The <a href="propose.html">Propose</a> page is the way to suggest a test.</li>
 </ul></section>

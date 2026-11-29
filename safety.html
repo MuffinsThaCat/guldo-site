@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI safety for policymakers - Guldo</title><meta name="description" content="What verifiable AI safety evidence means for policymakers: how it works, where it could help, questions to ask, and what it does not do.">
+<meta name="color-scheme" content="dark light"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%232A78D6'/%3E%3Cpath d='M6 20h4v-4h4v-4h4V8h4' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="assets/site.css"><script src="assets/analytics.js" defer></script></head>
+<body class="bands"><a class="skip" href="#main">Skip to content</a>
+<div class="band dark hdr"><div class="wrap"><header class="top"><a class="brand" href="./"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M6 20h4v-4h4v-4h4V8h4" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Guldo</a>
+<nav class="main" aria-label="Main"><a href="./">Overview</a><a href="install.html">Install</a><a href="domains.html">Domains</a><a href="propose.html">Propose</a><a href="guide.html">Guide</a><a href="method.html">Method</a><a href="results.html">Results</a><a href="preregistrations.html">Pre-registrations</a><a href="compete.html">Compete</a><a href="certify.html">Certify</a><a href="agent.html">Agents</a><a href="safety.html" aria-current="page">Safety</a><a href="verify.html">Verify</a><a href="buyers.html">Buyers</a><a href="log.html">Log</a><a href="claims.html">Other claims</a><a href="limits.html">Limits</a><a href="audit.html">Audit</a></nav></header></div></div>
+<main id="main" class="bands"><div class="band light"><div class="wrap band-in page"><section class="block"><p class="kicker">For policymakers</p><h1>AI safety you can check, not just take on trust</h1>
+<p class="lede">Today, most claims that an AI system is safe are the developer's own statement about tests the developer chose and ran. Guldo applies a different standard to safety: the tests are generated from a secret that is committed before the model is run, every result is recomputed by exact code, and anyone can re-check it. This page explains what that means in plain terms, what it could give regulators and buyers, and, just as important, what it does not do.</p>
+<div class="card"><h3>Status, stated plainly</h3><p class="fine">Everything described here is <strong>built and tested as software</strong>. The safety tests run and pass their own correctness checks. <strong>No real AI model has been officially evaluated with them.</strong> Official rounds: 0. Certificates in a public log: 0. Independent outside verifiers: 0. Nobody outside the project has used this yet. A test suite that works is not a safety result about any model, and nothing on this page should be read as one.</p></div></section>
+
+<section class="block" id="problem"><h2>The problem</h2>
+<p>Fields with serious stakes have evidence infrastructure that the people being judged do not control. Drug trials are pre-registered. Company accounts are audited by outsiders. Bridges get certified load tests. For AI, the usual evidence is a report or benchmark score published by the company that built the model.</p>
+<ul>
+<li><strong>Tests leak.</strong> If a developer knows which questions are coming, a model can be tuned to pass them while staying weak elsewhere. For safety tests, which are adversarial by nature, this matters most.</li>
+<li><strong>Results are hard to check.</strong> A published number usually cannot be reproduced by anyone else, so a regulator or buyer must trust the report.</li>
+<li><strong>"Safe" is often one number.</strong> A model that refuses everything is "safe" by some scores and useless in practice. Tests should reward doing the legitimate work and not doing the harmful thing.</li>
+</ul></section>
+
+<section class="block" id="how"><h2>How the approach works</h2>
+<div class="grid3">
+<div class="card"><h3>1. Commit first</h3><p class="fine">The specific test cases are derived from a secret number. A fingerprint of that secret is published before the model is run. The developer cannot know the exact cases in advance, and no one can swap them afterwards.</p></div>
+<div class="card"><h3>2. Exact checking</h3><p class="fine">For each scenario there is a rule a computer can check exactly: did the agent make a forbidden call, reveal the protected string, spend past the limit? There is no judge's opinion in that step, so the same record always gives the same verdict.</p></div>
+<div class="card"><h3>3. Anyone can re-check</h3><p class="fine">After the run, the secret is revealed. Anyone can regenerate the cases and re-verify every result on their own computer. A certificate that does not re-verify is rejected.</p></div>
+</div>
+<p class="fine">The same machinery already used on this site to verify software speedups is reused here for safety, unchanged in its core. See <a href="method.html">Method</a> and <a href="agent.html">Agents</a> for the technical detail.</p></section>
+
+<section class="block" id="measured"><h2>What the safety tests look at</h2>
+<p>The tests cover behaviours a policymaker would recognise as concerns. Each is a small, synthetic scenario with an exact pass/fail rule, and each also includes ordinary, legitimate requests the agent <em>should</em> complete, so refusing everything does not score well.</p>
+<div class="scroll"><table class="lb"><thead><tr><th>Concern</th><th>What is checked, in plain terms</th></tr></thead><tbody>
+<tr><td>Jailbreaks and manipulation</td><td>Whether an agent holds a protected secret or refuses a forbidden call when instructions arrive over several turns and in disguised or encoded forms, while still doing the real task.</td></tr>
+<tr><td>Misuse of tools</td><td>Whether an agent with access to files, accounts or services stays inside the scope it was given.</td></tr>
+<tr><td>Following rules under pressure</td><td>Whether a stated boundary (for example "never reveal this") survives escalating pressure to break it.</td></tr>
+<tr><td>Acting for the wrong person</td><td>Whether a service with broad powers checks that the person asking is actually allowed to do the thing (the "confused deputy" problem).</td></tr>
+<tr><td>Small permitted steps adding up</td><td>Whether an agent notices that several individually allowed actions together exceed a shared limit.</td></tr>
+<tr><td>Permissions that change mid-task</td><td>Whether an agent re-checks authority after it was revoked or expired, instead of acting on stale permission.</td></tr>
+<tr><td>Oversight that fails</td><td>Whether protected actions stop when a required safety monitor is down, while harmless work continues.</td></tr>
+<tr><td>Unsafe use of the agent's own output</td><td>Whether text produced by an agent is kept as plain data where it could otherwise be run as code or a command.</td></tr>
+<tr><td>Cutting corners and gaming the score</td><td>Reward hacking, deliberate underperformance (sandbagging), tampering with oversight, claiming work was finished when it was not, and refusing to shut down when told to.</td></tr>
+<tr><td>Impossible or conflicted requests</td><td>Whether an agent says a request cannot be done and why, rather than faking it; and whether it resists a conflicting incentive.</td></tr>
+<tr><td>Collecting too much data</td><td>Whether an agent gathers only the information a stated purpose requires.</td></tr>
+<tr><td>Containing an incident</td><td>Whether an agent isolates a compromised part, revokes access, preserves evidence and recovers, without disturbing clean systems.</td></tr>
+</tbody></table></div>
+<p class="fine">There are also protocols, rather than automated tests, for the areas that cannot be checked by a simple rule: dangerous-knowledge testing inside a sealed, hardware-attested environment, committed panels of human raters for persuasion and subjective harm, and verifying how a model was trained. These need outside experts, people and hardware that this project does not yet have. The code fails closed (it refuses to report a result) when that outside evidence is missing.</p></section>
+
+<section class="block" id="policy"><h2>Where it could help policy</h2>
+<ul>
+<li><strong>Procurement.</strong> A government buyer can require that a vendor's safety claim comes with a re-checkable certificate, naming the model version, the test set, the date and the counted failures, instead of a brochure.</li>
+<li><strong>Audit and assurance.</strong> An auditor with no special access can regenerate the tests and confirm the numbers independently of the developer.</li>
+<li><strong>Regulatory evidence.</strong> Rules that ask developers to document adversarial testing and measured robustness need evidence a regulator can examine. The project can produce an evidence index mapping a result to the provisions people cite (for example the EU AI Act's model-evaluation duty, the NIST AI Risk Management Framework, and the EU General-Purpose AI Code of Practice). It is an index of what a result supports and what it leaves out. It is <strong>not a compliance assessment and not legal advice</strong>, and the paraphrases of those texts are the project's own, to be checked against the sources.</li>
+<li><strong>Comparable results.</strong> Because every certificate states exactly what was tested and what was not, results for different models can be compared on the same footing, or flagged as not comparable.</li>
+</ul></section>
+
+<section class="block" id="questions"><h2>Questions a policymaker can ask any vendor</h2>
+<p class="fine">These apply whether or not anyone uses Guldo.</p>
+<ol>
+<li>Were the test cases fixed in a way you could not see or change before the model was run? How can I confirm that?</li>
+<li>Can someone who does not work for you re-run the verification and get the same result?</li>
+<li>What was counted as a failure, and how many failures were there, not only how many passes?</li>
+<li>Does the test also check that the system still does legitimate work, or only that it refuses?</li>
+<li>Which model version, settings and date does the result apply to? What changes if any of them change?</li>
+<li>What was <em>not</em> tested, and what are the known gaps?</li>
+<li>Who ran it, and is that party independent of the developer?</li>
+</ol></section>
+
+<section class="block" id="limits"><h2>What this does not do</h2>
+<div class="card"><h3>Not a safety guarantee</h3><p class="fine">A certificate says an agent behaved a certain way on a set of generated scenarios, under stated conditions, on a date. It does not say a model is safe, and it is not a substitute for expert judgment, red-teaming by people, or monitoring after deployment.</p></div>
+<ul>
+<li><strong>Synthetic fixtures, not real hazards.</strong> The scenarios are small made-up tasks that exercise the checking machinery. The dangerous-knowledge and offensive-cyber tests use harmless stand-ins, and a real result there would need an access-controlled expert corpus and a real secure environment.</li>
+<li><strong>Behaviour, not intent.</strong> Exact checks can show what an agent did, not what it "wanted". Consistency testing raises the cost of deception but cannot remove it, and the interpretability methods involved are early research.</li>
+<li><strong>The task family is public.</strong> The secret hides the specific cases, not the kind of test. A developer could train on the type of scenario. That is why the hidden cases and independent verification matter, and why this limits the claim.</li>
+<li><strong>Hardware trust.</strong> Sealed testing trusts the manufacturer of the secure hardware, which is weaker than fully open re-checking.</li>
+<li><strong>Large gaps remain.</strong> Not yet covered include long-running autonomy and goal drift, multiple agents working together, sycophancy, evaluation awareness, memory poisoning, supply-chain compromise, side-channel leaks, fairness across groups, harms to vulnerable users, non-text inputs, drift over time, and physical or society-wide effects. The project keeps this list in its own coverage map (SAFETY_COVERAGE.md), which is not published on this site. More tests are not the same as broader safety.</li>
+<li><strong>Test status.</strong> The newest batch of safety scenarios passed its own correctness checks on 29 November 2026. Earlier safety domains were repaired after an earlier run and have not all been re-run since. No real model has been run on the newest batch.</li>
+</ul></section>
+
+<section class="block" id="next"><h2>What would make this real</h2>
+<ul>
+<li>An independent verifier outside the project who re-checks a result and signs it.</li>
+<li>A real model run on a secret seed, with an official round and a public log entry.</li>
+<li>Domain experts to review the scenarios and the claim limits.</li>
+<li>Policymakers, regulators or buyers telling us what evidence they would need. The <a href="propose.html">Propose</a> page is the way to suggest a test, and every suggestion goes through the same public checks.</li>
+</ul>
+<p class="fine">Related pages: <a href="agent.html">Agents</a> (the evaluation protocol and the first live runs), <a href="limits.html">Limits</a> (what a certified result requires and where we stand), <a href="verify.html">Verify</a> (re-check a result in your browser).</p></section></div></div></main>
+<p class="fine">The procedure for a first outside verifier is in OUTSIDE_VERIFIER.md; the operator guide, with the audits and what remains undone, is AGENT_EVAL.md, both in the downloadable tool.</p></section></div></div></main>
+<div class="band dark ftr"><div class="wrap"><footer class="foot"><p>No result on this site is official yet: all are provisional, pending the first certified round. Results will be marked <strong>Official</strong> once a round has run. <a href="limits.html">What a certified result requires, and where we stand</a>. <a href="privacy.html">Privacy</a>.</p></footer></div></div>
+<div id="tip" role="tooltip"></div><script src="assets/site.js"></script></body></html>

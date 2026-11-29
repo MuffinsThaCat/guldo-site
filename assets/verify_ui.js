@@ -83,6 +83,16 @@
         const r = await V.verifyBundle(files, o);
         out.innerHTML = renderResult(r, o.share || {});
         say("");
+        if (typeof GuldoReceipt !== "undefined") {
+          const card = document.createElement("div"); card.className = "card";
+          const note = document.createElement("p");
+          note.textContent = "Share this claimed browser result, including failures and skipped checks. A receipt does not prove a check ran. Links contain the receipt and its trust keys.";
+          card.append(note); out.append(card);
+          try {
+            const receipt = await GuldoReceipt.make(files, r, o, await GuldoReceipt.sources());
+            await GuldoReceipt.actions(card, receipt);
+          } catch (e) { const msg = document.createElement("p"); msg.textContent = "Receipt unavailable: " + e.message; card.append(msg); }
+        }
         out.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (e) {
         out.innerHTML = '<div class="vbanner v-bad" role="alert"><span class="pill bad">Could not check</span><p>' + esc(e && e.message ? e.message : String(e)) + "</p></div>";

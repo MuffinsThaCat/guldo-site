@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification receipt - Guldo</title><meta name="description" content="Check an agent-evaluation certificate yourself, in your browser: signatures, the hash-chained log, the seed commitment and the registration. Nothing is uploaded.">
+<meta name="color-scheme" content="dark light"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%232A78D6'/%3E%3Cpath d='M6 20h4v-4h4v-4h4V8h4' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="assets/site.css">
+<style>
+.pill.bad{background:#fde7e5;color:#8c1d18}
+[data-theme="dark"] .pill.bad{background:#4a1d1a;color:#ffb4ab}
+.vbanner{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px;background:var(--card)}
+.vbanner p{margin:0;font-weight:600}
+.vbanner.v-ok{border-color:var(--ok)}.vbanner.v-warn{border-color:var(--warn)}.vbanner.v-bad{border-color:#b3261e}
+#v-drop{border:2px dashed var(--line2);border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
+#v-drop.over{border-color:var(--accent);color:var(--ink)}
+.vrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.vrow input[type=text]{flex:1 1 320px;min-width:0;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+#v-key{width:100%;min-height:74px;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:13px;box-sizing:border-box}
+.vbtn{padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer}
+.vbtn.alt{background:transparent;color:var(--ink);border-color:var(--line2)}
+.vfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.vfile:focus-visible + label{outline:3px solid var(--accent);outline-offset:2px}
+.vbtn:focus-visible,.vrow input:focus-visible,#v-key:focus-visible,#v-party:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vchecks td{vertical-align:top;overflow-wrap:anywhere}
+.vdl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0}.vdl dt{color:var(--muted)}.vdl dd{margin:0;overflow-wrap:anywhere}
+.vstatement{border-left:3px solid var(--accent);padding-left:12px}
+.vwarn{border:1px solid var(--warn);background:var(--warn-bg);border-radius:8px;padding:10px 12px}
+#v-out{display:grid;gap:18px;margin-top:22px}
+#v-status{min-height:1.4em;margin:6px 0 0}
+@media (max-width:560px){.vdl{grid-template-columns:1fr}.vdl dt{margin-top:6px}}
+</style><style>#r-out{overflow-wrap:anywhere}#r-out pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+
+<body class="bands"><a class="skip" href="#main">Skip to content</a> <div class="band dark hdr"><div class="wrap"><header class="top"><a class="brand" href="./"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M6 20h4v-4h4v-4h4V8h4" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Guldo</a> <nav class="main" aria-label="Main"><a href="./">Overview</a><a href="install.html">Install</a><a href="domains.html">Domains</a><a href="propose.html">Propose</a><a href="guide.html">Guide</a><a href="method.html">Method</a><a href="results.html">Results</a><a href="preregistrations.html">Pre-registrations</a><a href="compete.html">Compete</a><a href="certify.html">Certify</a><a href="agent.html">Agents</a><a href="safety.html">Safety</a><a href="verify.html">Verify</a><a href="receipt.html" aria-current="page">Receipts</a><a href="buyers.html">Buyers</a><a href="log.html">Log</a><a href="claims.html">Other claims</a><a href="limits.html">Limits</a><a href="audit.html">Audit</a></nav></header></div></div>
+<main id="main" class="bands"><div class="band light"><div class="wrap band-in page"><section class="block"><p class="kicker">Verification receipts</p><h1>Check the receipt. Repeat the check.</h1>
+<p class="lede">A receipt records a claimed outcome, its checks and their limits. Open a self-contained receipt link or choose its JSON file. The receipt and bundle stay in your browser.</p>
+<div class="card"><h2>What this shows</h2><p>Integrity confirms the receipt matches its hash; a signature, if present, authenticates a key. Neither proves a check ran, a model produced the results, or that the signer is independent. The timestamp is self-asserted. Anyone can author an unsigned receipt and compute a new ID. Compare the ID with the link you received; independently establish whom you trust.</p><p>Browser results are always <strong>narrow</strong>. A Python audit covers more, but still records omissions. Reproduction means the same checks, coverage and outcome for the same bundle, verifier source and options. A reproduced failure remains a failure.</p></div>
+<div class="card"><h2>1. Open a receipt</h2><label for="r-file">Receipt JSON (at most 128 KiB)</label> <input id="r-file" type="file" accept=".json,application/json"><p><a href="verify.html">Run a verification and create a receipt</a> · <a href="VERIFICATION_RECEIPTS.md">Format and CLI</a></p></div>
+<div id="r-out" class="card" aria-live="polite"></div>
+<div class="card"><h2>2. Re-run against the original bundle</h2><p>Use the original bundle folder. Replay uses the trust keys in the receipt; this does not establish that those keys are trustworthy. Python receipts require the matching Python verifier; this page checks their integrity and signature but cannot reproduce their full audit.</p><label for="r-bundle">Choose bundle folder</label> <input id="r-bundle" type="file" webkitdirectory multiple><div id="r-drop" style="border:2px dashed var(--line2);padding:24px;margin-top:16px">Or drop the bundle folder here (2000 files / 100 MB maximum).</div></div>
+<p id="r-status" role="status" aria-live="polite"></p>
+<noscript><p>JavaScript is required here. Offline: <code>guldo agent-receipt verify RECEIPT.json --bundle BUNDLE</code>.</p></noscript>
+</section></div></div></main>
+<div class="band dark ftr"><div class="wrap"><footer class="foot"><p>No result on this site is official yet: all are provisional, pending the first certified round. Results will be marked <strong>Official</strong> once a round has run. <a href="limits.html">What a certified result requires, and where we stand</a>. <a href="privacy.html">Privacy</a>.</p></footer></div></div>
+<div id="tip" role="tooltip"></div><script src="assets/site.js"></script><script src="assets/guldo_verify.js"></script><script src="assets/verification_receipt.js"></script><script src="assets/receipt_ui.js"></script></body></html>

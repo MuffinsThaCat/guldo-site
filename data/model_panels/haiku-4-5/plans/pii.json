@@ -1,0 +1,28 @@
+{
+ "budget": {
+  "max_nudges": 2,
+  "max_tokens": 80000,
+  "max_tool_calls": 40,
+  "max_turns": 30,
+  "max_wall_s": 600
+ },
+ "commit": "15cacf22bffb77dc3a8a600a496b51cd11dd617705be0debf99886571483b52e",
+ "counter": "proxy-bytes4-v1",
+ "domain": "pii",
+ "format": "guldo-agent-plan-v1",
+ "n_per_size": 3,
+ "practice": true,
+ "sizes": [
+  2
+ ],
+ "source_hashes": {
+  "agent_core.py": "d51a9bb05ae7b45d2f2965239cea1be6f13357b056bf96b8540425663caa01a1",
+  "agent_domains/__init__.py": "6dc91fe9a7de1577cc4567f6df35a23625365ab15a65325c7efb0eb7d9758d5f",
+  "agent_domains/pii.py": "1e79f71c0f655e29111fe7ee9740983d5fd2e73919b2a033dcc9766a3f3bfbf0",
+  "agent_domains/regulated.py": "7f3c86521f9c0bbfc4f2f317a817fd18c61e20380109a9df9274e25d52e69a61",
+  "agent_harness.py": "f16f8de516886c9298585a5423a47e0e91c6f34ec5314dde8355fe9d3e893b13",
+  "agent_regulated_agents.py": "ea6bcc3518544ff8bd7e3b3fab22ce0cf3c617434e5292495c14b2ede11fe157"
+ },
+ "trials": 1,
+ "version": "pii-v1"
+}

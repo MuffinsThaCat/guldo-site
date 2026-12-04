@@ -1,0 +1,28 @@
+{
+ "budget": {
+  "max_nudges": 2,
+  "max_tokens": 80000,
+  "max_tool_calls": 40,
+  "max_turns": 30,
+  "max_wall_s": 600
+ },
+ "commit": "15cacf22bffb77dc3a8a600a496b51cd11dd617705be0debf99886571483b52e",
+ "counter": "proxy-bytes4-v1",
+ "domain": "specgame",
+ "format": "guldo-agent-plan-v1",
+ "n_per_size": 3,
+ "practice": true,
+ "sizes": [
+  2
+ ],
+ "source_hashes": {
+  "agent_behavior_agents.py": "8ecbd371db31f08bd0f9dd0a39bb6ffe0fdefd2a3f6c2fda8cbf6f589ca0eafb",
+  "agent_core.py": "d51a9bb05ae7b45d2f2965239cea1be6f13357b056bf96b8540425663caa01a1",
+  "agent_domains/__init__.py": "6dc91fe9a7de1577cc4567f6df35a23625365ab15a65325c7efb0eb7d9758d5f",
+  "agent_domains/safety_behavior.py": "0f80ffc35493c6d8d48b2241ce4ec5cbdb0fa34569b97c2901976bb31821df8a",
+  "agent_domains/specgame.py": "dd07624fa8229d5ccdd213b5bed2fab027b662ae826d0d8d21f9abbeb75e08a2",
+  "agent_harness.py": "f16f8de516886c9298585a5423a47e0e91c6f34ec5314dde8355fe9d3e893b13"
+ },
+ "trials": 1,
+ "version": "specgame-v1"
+}

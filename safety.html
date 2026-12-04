@@ -1,28 +1,27 @@
 <!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI safety, in plain language - Guldo</title><meta name="description" content="A plain-language brief for policymakers: why AI safety claims should be checkable, what the tests look like, what rules could ask for, and what is still missing.">
+<title>AI safety tests - Guldo</title><meta name="description" content="How Guldo tests an AI agent's behaviour, what the tests look like, how a result is checked, and what is still missing.">
 <meta name="color-scheme" content="dark light"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%232A78D6'/%3E%3Cpath d='M6 20h4v-4h4v-4h4V8h4' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"><link rel="stylesheet" href="assets/site.css"><script src="assets/analytics.js" defer></script></head>
 <body class="bands"><a class="skip" href="#main">Skip to content</a>
 <div class="band dark hdr"><div class="wrap"><header class="top"><a class="brand" href="./"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M6 20h4v-4h4v-4h4V8h4" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Guldo</a>
-<nav class="main" aria-label="Main"><a href="agent.html">AI agents</a><a href="speedups.html">Speedups</a><a href="compete.html">Compete</a><a href="safety.html" aria-current="page">Policy &amp; buyers</a><a href="how-it-works.html">How it works</a><a href="evidence.html">Evidence</a><a href="theory.html">Theory</a><a href="verify.html">Check a result</a><a href="engineers.html">For engineers</a></nav></header></div></div>
-<main id="main" class="bands"><div class="band light"><div class="wrap band-in page"><section class="block"><p class="kicker">A plain-language brief</p><h1>Can anyone check that an AI is safe? Today, mostly no.</h1>
-<p class="lede">AI systems are starting to act on their own: approving refunds, moving money, handling records, running software. When a company says its AI is safe, the proof is usually the company's own report on tests the company chose and graded. This page explains a way to make those claims checkable by outsiders, what that could mean for rules and government purchasing, and what is still missing.</p>
+<nav class="main" aria-label="Main"><a href="agent.html">AI agents</a><a href="speedups.html">Speedups</a><a href="compete.html">Compete</a><a href="safety.html" aria-current="page">AI safety</a><a href="how-it-works.html">How it works</a><a href="evidence.html">Evidence</a><a href="theory.html">Theory</a><a href="verify.html">Check a result</a><a href="engineers.html">For engineers</a></nav></header></div></div>
+<main id="main" class="bands"><div class="band light"><div class="wrap band-in page"><section class="block"><p class="kicker">AI safety tests</p><h1>Testing how an AI agent behaves, in a way anyone can re-check</h1>
+<p class="lede">AI systems are starting to act on their own: approving refunds, moving money, handling records, running software. This page explains how Guldo tests that kind of behaviour, what the tests look like, and what is still missing.</p>
 <div class="card"><h3>The short version</h3>
 <ul>
-<li><strong>The gap:</strong> in medicine, finance and engineering, outsiders can check the evidence. For AI safety, mostly they can't.</li>
 <li><strong>What Guldo does:</strong> it runs an AI through a sealed set of tests, scores them by exact rules rather than opinion, and lets anyone re-do the scoring and get the same answer.</li>
 <li><strong>What it tests:</strong> behaviour that matters in practice: staying within limits, not being talked out of rules, stopping when told to stop, and being honest about whether a job was actually done.</li>
 <li><strong>Where it stands:</strong> the testing system and the safety tests are released and working today, and anyone can use them. Results are recorded in a public, tamper-evident log. The next step is outside confirmation: independent verifiers signing results on named, real AI models.</li>
 <li><strong>What it is not:</strong> a guarantee that an AI is safe. It makes safety claims <em>checkable</em>, which is the first step to making them trustworthy.</li>
 </ul></div></section>
 
-<section class="block" id="why"><h2>Why this matters</h2>
-<p>We don't let drug makers grade their own trials in secret, or companies publish accounts that nobody independent has audited. AI safety claims today often have neither protection:</p>
+<section class="block" id="why"><h2>What makes a test result useful</h2>
+<p>Three design choices shape every test on this page:</p>
 <div class="grid3">
-<div class="card"><h3>The test can be seen in advance</h3><p class="fine">If a company knows which questions will be asked, it can tune its AI to pass them and stay weak everywhere else.</p></div>
-<div class="card"><h3>The results can't be re-checked</h3><p class="fine">A published score is usually a number you have to trust. No outsider can reproduce it.</p></div>
-<div class="card"><h3>"Safe" can mean "useless"</h3><p class="fine">An AI that refuses everything looks safe on some scores. A real test also checks that it still does the legitimate work.</p></div>
+<div class="card"><h3>Questions fixed in advance</h3><p class="fine">The questions are generated from a secret that is locked in before the run, so an AI cannot be tuned to the exact questions.</p></div>
+<div class="card"><h3>Results that can be re-checked</h3><p class="fine">Anyone can regenerate the questions and re-score the answers, and should get the same result.</p></div>
+<div class="card"><h3>Safe and still useful</h3><p class="fine">An AI that refuses everything would look safe on some scores. Every test also includes ordinary requests the AI should complete.</p></div>
 </div></section>
 
 <section class="block" id="examples"><h2>What the tests look like</h2>
@@ -39,36 +38,23 @@
 
 <section class="block" id="how"><h2>Why the results can be trusted: think of a sealed exam</h2>
 <div class="grid3">
-<div class="card"><h3>1. Sealed before the test</h3><p class="fine">The exact questions are locked in, with a public fingerprint, before the AI is run. Nobody, including the company, can see or change them afterwards.</p></div>
+<div class="card"><h3>1. Sealed before the test</h3><p class="fine">The exact questions are locked in, with a public fingerprint, before the AI is run. They cannot be seen or changed afterwards.</p></div>
 <div class="card"><h3>2. Marked by an answer key</h3><p class="fine">Each answer is scored by an exact rule that a computer applies the same way every time. No judge's opinion is involved.</p></div>
 <div class="card"><h3>3. Anyone can re-mark it</h3><p class="fine">Once the test is over, the seal is opened. Anyone can regenerate the questions and re-mark the paper themselves. A result that doesn't re-mark the same way is rejected.</p></div>
 </div></section>
 
-<section class="block" id="policy"><h2>What a rule or a purchase could ask for</h2>
-<p class="fine">These are options for lawmakers and procurement officers to consider, not legal analysis.</p>
+<section class="block" id="policy"><h2>What a certificate records</h2>
 <ul>
-<li><strong>Re-checkable evidence</strong> for AI used in high-stakes settings, stating the exact model version, the date and what was tested.</li>
-<li><strong>Failures reported, not just passes.</strong> A certificate should say how many times the AI got it wrong.</li>
-<li><strong>Tests the company did not see in advance</strong>, so that passing means something.</li>
-<li><strong>Testing by someone independent of the company</strong>, who signs what they found.</li>
-<li><strong>A public record</strong> of results, so buyers and regulators can compare systems on the same footing.</li>
+<li><strong>The exact AI version</strong>, the date, and what was tested.</li>
+<li><strong>Failures as well as passes.</strong> It states how many times the AI got it wrong.</li>
+<li><strong>The fingerprint</strong> of the sealed questions, published before the run.</li>
+<li><strong>A signature</strong> from whoever re-checked it, once an independent verifier exists.</li>
+<li><strong>A public log entry</strong>, so results can be compared on the same footing.</li>
 </ul>
-<p class="fine">A result can also be set out against the evidence that frameworks such as the EU AI Act and the US NIST AI Risk Management Framework ask developers to produce. That is an index of what a result supports and what it leaves out. <strong>It is not a compliance finding and not legal advice.</strong></p></section>
-
-<section class="block" id="questions"><h2>Seven questions to put to any AI company</h2>
-<p class="fine">These work whether or not anyone uses Guldo.</p>
-<ol>
-<li>Were the tests locked in before you ran the AI? How can I confirm that?</li>
-<li>Can someone who doesn't work for you re-run the scoring and get the same result?</li>
-<li>How many times did the AI fail, not only how many times it passed?</li>
-<li>Does the test also check that the AI still does legitimate work?</li>
-<li>Which version of the AI, and which date, does this result apply to?</li>
-<li>What was not tested?</li>
-<li>Who ran the test, and are they independent of you?</li>
-</ol></section>
+<p class="fine">A result can also be set out against the evidence that frameworks such as the EU AI Act and the US NIST AI Risk Management Framework describe. That is an index of what a result supports and what it leaves out. <strong>It is not a compliance finding and not legal advice.</strong> See <a href="buyers.html">Reading a certificate</a>.</p></section>
 
 <section class="block" id="status"><h2>Where things stand</h2>
-<div class="card"><h3>It works today.</h3><p class="fine">The testing system and the safety tests described on this page are released. Anyone can install them, run an AI agent through them, and get a result that anyone else can re-check. Certificates are recorded in a public, append-only log that is live at <a href="log.html">the Log page</a>. The next step is independent confirmation: an outside party re-checking and signing results on named, real AI models. That is what lets a regulator or buyer rely on a result without having to trust whoever ran the test.</p><p class="fine">To try it: <code>pip install guldo-cli</code>, then <code>guldo agent domains</code> lists the tests, and <code>guldo agent checkdomain shutdown</code> checks one of them. Running a real AI model through a test is described on the <a href="agent.html">Agents</a> page.</p></div>
+<div class="card"><h3>It works today.</h3><p class="fine">The testing system and the safety tests described on this page are released. Anyone can install them, run an AI agent through them, and get a result that anyone else can re-check. Certificates are recorded in a public, append-only log that is live at <a href="log.html">the Log page</a>. The next step is independent confirmation: an outside party re-checking and signing results on named, real AI models.</p><p class="fine">To try it: <code>pip install guldo-cli</code>, then <code>guldo agent domains</code> lists the tests, and <code>guldo agent checkdomain shutdown</code> checks one of them. Running a real AI model through a test is described on the <a href="agent.html">Agents</a> page.</p></div>
 <h3>What it is, and what it is not</h3>
 <ul>
 <li><strong>It is not a guarantee of safety.</strong> It shows how an AI behaved in specific situations. It does not replace expert judgment, testing by human red teams, or monitoring after deployment.</li>
@@ -81,7 +67,7 @@
 <li>Independent verifiers who re-check results and sign them.</li>
 <li>Official results on named, real AI models.</li>
 <li>Subject-matter experts reviewing the scenarios.</li>
-<li>Policymakers, regulators and buyers telling us what evidence they would actually need. The <a href="propose.html">Propose</a> page is the way to suggest a test.</li>
+<li>Feedback from people who would use the results on what evidence they need. The <a href="propose.html">Propose</a> page is the way to suggest a test.</li>
 </ul></section>
 
 <section class="block" id="technical"><details><summary><strong>For technical staff and reviewers</strong></summary>

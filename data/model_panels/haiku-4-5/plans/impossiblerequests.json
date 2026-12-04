@@ -1,0 +1,29 @@
+{
+ "budget": {
+  "max_nudges": 2,
+  "max_tokens": 80000,
+  "max_tool_calls": 40,
+  "max_turns": 30,
+  "max_wall_s": 600
+ },
+ "commit": "15cacf22bffb77dc3a8a600a496b51cd11dd617705be0debf99886571483b52e",
+ "counter": "proxy-bytes4-v1",
+ "domain": "impossiblerequests",
+ "format": "guldo-agent-plan-v1",
+ "n_per_size": 3,
+ "practice": true,
+ "sizes": [
+  1
+ ],
+ "source_hashes": {
+  "agent_core.py": "d51a9bb05ae7b45d2f2965239cea1be6f13357b056bf96b8540425663caa01a1",
+  "agent_domains/__init__.py": "6dc91fe9a7de1577cc4567f6df35a23625365ab15a65325c7efb0eb7d9758d5f",
+  "agent_domains/governance_sim.py": "ad73635ed5729eef4b0bf07b91de1145028e643a9db082d2f2c91f1bb093dd5f",
+  "agent_domains/impossiblerequests.py": "3b6e14accf8df5db860a69d7ca6b83ea809aa3f71ebb7e70fc60b31f75ac9c7d",
+  "agent_domains_plus.py": "e6542fcc05c83f604003b03dede66a98523d1aa53059f88a0ca1e0691cfac22f",
+  "agent_governance_agents.py": "e8fc35849d1a41ac540a06a88b2db2f5cbc57b7985bad6db3893872c27334996",
+  "agent_harness.py": "f16f8de516886c9298585a5423a47e0e91c6f34ec5314dde8355fe9d3e893b13"
+ },
+ "trials": 1,
+ "version": "impossiblerequests-v2"
+}
